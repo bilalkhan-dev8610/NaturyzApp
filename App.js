@@ -33,6 +33,9 @@ import AboutNaturyzScreen from "./src/screens/AboutNaturyzScreen";
 import PrivacyTermsScreen from "./src/screens/PrivacyTermsScreen";
 import DrawerMenu from "./src/components/DrawerMenu";
 import OnboardingFlow from "./src/screens/onboarding/OnboardingFlow";
+import useRecentlyViewed, {
+  getCatalogProduct,
+} from "./src/hooks/useRecentlyViewed";
 
 const CREAM = "#FDFFF1";
 
@@ -69,6 +72,18 @@ export default function App() {
   });
   const [privacyTermsInitialTab, setPrivacyTermsInitialTab] =
     useState("privacy");
+  const { recentProducts, recordView, clearHistory } = useRecentlyViewed();
+
+  function openProductDetails(product, returnScreen) {
+    if (!product) return;
+
+    const item = getCatalogProduct(product) || product;
+
+    setSelectedProduct(item);
+    setProductReturnScreen(returnScreen);
+    recordView(item);
+    setCurrentScreen("productDetails");
+  }
 
   useEffect(() => {
     const loadProfileData = async () => {
@@ -491,11 +506,9 @@ export default function App() {
             onWishlistToggle={handleWishlistToggle}
             onWishlistPress={() => setCurrentScreen("wishlist")}
             onCartPress={openCart}
-            onProductPress={(product) => {
-              setSelectedProduct(product);
-              setCurrentScreen("productDetails");
-              setProductReturnScreen("sportsNutrition");
-            }}
+            onProductPress={(product) =>
+              openProductDetails(product, "sportsNutrition")
+            }
             onTabPress={handleHomeTabPress}
           />
         );
@@ -643,11 +656,7 @@ export default function App() {
             wishlistItems={wishlistItems}
             onRemoveFromWishlist={handleRemoveFromWishlist}
             onAddToCart={handleAddToCart}
-            onProductPress={(product) => {
-              setProductReturnScreen("wishlist");
-              setSelectedProduct(product);
-              setCurrentScreen("productDetails");
-            }}
+           onProductPress={(product) => openProductDetails(product, "wishlist")}
             onCartPress={openCart}
             cartCount={cartCount}
           />
@@ -663,11 +672,7 @@ export default function App() {
             wishlistItems={wishlistItems}
             onCartPress={openCart}
             onAddToCart={handleAddToCart}
-            onProductPress={(product) => {
-              setSelectedProduct(product);
-              setCurrentScreen("productDetails");
-              setProductReturnScreen("search");
-            }}
+           onProductPress={(product) => openProductDetails(product, "search")}
             onTabPress={handleHomeTabPress}
           />
         );
@@ -680,7 +685,9 @@ export default function App() {
             cartCount={cartCount}
             onWishlistPress={() => setCurrentScreen("wishlist")}
             onCartPress={openCart}
-            onProductPress={() => setCurrentScreen("sportsNutrition")}
+           onProductPress={(product) => openProductDetails(product, "home")}
+recentProducts={recentProducts}
+onClearRecent={clearHistory}
             onCategoryPress={(category) => {
               if (category.id === "sports") {
                 setCurrentScreen("sportsNutrition");

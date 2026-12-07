@@ -16,7 +16,6 @@ import * as ImagePicker from "expo-image-picker";
 import BottomTabBar from "../components/BottomTabBar";
 import TopNavbar from "../components/TopNavbar";
 
-
 const GREEN = "#78A900";
 const DARK_GREEN = "#578800";
 const TEXT = "#151515";
@@ -237,7 +236,7 @@ export default function ProfileScreen({
   ];
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
 
       <View style={styles.container}>

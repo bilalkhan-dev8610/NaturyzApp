@@ -16,6 +16,13 @@ import { Ionicons } from "@expo/vector-icons";
 import BottomTabBar from "../components/BottomTabBar";
 import TopNavbar from "../components/TopNavbar";
 import ProductCard from "../components/product/ProductCard";
+import ShopByGoal from "../components/home/ShopByGoal";
+import FrequentlyBoughtTogether from "../components/home/FrequentlyBoughtTogether";
+import NutritionGuides from "../components/home/NutritionGuides";
+import FindYourFlavour from "../components/home/FindYourFlavour";
+import GymEssentials from "../components/home/GymEssentials";
+import ShoppingHelp from "../components/home/ShoppingHelp";
+import RecentlyViewed from "../components/home/RecentlyViewed";
 
 const GREEN = "#83AE12";
 const DARK_GREEN = "#56880B";
@@ -111,9 +118,12 @@ export default function HomeScreen({
   cartCount = 0,
   wishlistItems = [],
   onWishlistToggle,
+  recentProducts = [],
+  onClearRecent,
 }) {
   const [searchText, setSearchText] = useState("");
   const heroDotWidth = useRef(new Animated.Value(10)).current;
+  const homeScrollRef = useRef(null);
 
   useEffect(() => {
     Animated.spring(heroDotWidth, {
@@ -209,6 +219,7 @@ export default function HomeScreen({
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
+          ref={homeScrollRef}
         >
           {/* HERO BANNER */}
           <Pressable
@@ -349,11 +360,38 @@ export default function HomeScreen({
               );
             })}
           </ScrollView>
+          <ShopByGoal
+            onGoalPress={(goalId) => {
+              if (goalId === "wellness") {
+                handleTabPress("Categories");
+                return;
+              }
+
+              const sportsCategory = categories.find(
+                (item) => item.id === "sports",
+              );
+              if (sportsCategory) {
+                handleCategoryPress(sportsCategory);
+              }
+            }}
+          />
+          <FrequentlyBoughtTogether />
+          <NutritionGuides />
+          <FindYourFlavour />
+          <GymEssentials onShopPress={() => handleTabPress("Categories")} />
+          <ShoppingHelp />
+          <RecentlyViewed
+            products={recentProducts}
+            onClear={onClearRecent}
+            onProductPress={handleProductPress}
+            onBackToTop={() =>
+              homeScrollRef.current?.scrollTo({ y: 0, animated: true })
+            }
+          />
 
           <View style={styles.bottomSpace} />
         </ScrollView>
 
-        {/* FIXED BOTTOM NAVIGATION */}
         {/* REUSABLE BOTTOM NAVIGATION */}
         <BottomTabBar activeTab="Home" onTabPress={handleTabPress} />
       </View>

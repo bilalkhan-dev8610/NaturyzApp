@@ -233,9 +233,9 @@ export default function OrdersScreen({
 
   return (
     <SafeAreaView
-      style={[styles.safeArea, { backgroundColor: colors.background }]}
-      edges={["top", "bottom"]}
-    >
+  style={[styles.safeArea, { backgroundColor: colors.background }]}
+  edges={["top"]}
+>
       <StatusBar
         backgroundColor={colors.background}
         barStyle={theme?.statusBarStyle || "dark-content"}
